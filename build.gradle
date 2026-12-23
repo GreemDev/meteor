@@ -24,10 +24,6 @@ repositories {
         name "greemMavenSnapshots"
         url "https://mvn.greemdev.net/snapshots"
     }
-    maven {
-        name = "enderzombi"
-        url = "https://repo.repsy.io/mvn/enderzombi102/mc/"
-    }
     exclusiveContent {
         forRepository {
             maven {
