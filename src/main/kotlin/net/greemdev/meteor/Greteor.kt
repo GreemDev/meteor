@@ -13,7 +13,6 @@ import net.greemdev.meteor.util.*
 import net.greemdev.meteor.util.meteor.*
 import net.greemdev.meteor.util.meteor.starscript.initGStarscript
 import net.greemdev.meteor.util.misc.GVersioning
-import net.greemdev.meteor.util.python.runPythonBaseGenerator
 import net.minecraft.item.Items
 import java.lang.invoke.MethodHandles
 
@@ -36,8 +35,6 @@ object Greteor {
 
         GVersioning.loadLatestRevision()
         initGStarscript()
-
-        runPythonBaseGenerator()
     }
 
     @JvmStatic

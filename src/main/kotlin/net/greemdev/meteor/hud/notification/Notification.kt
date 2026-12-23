@@ -16,6 +16,7 @@ import net.greemdev.meteor.util.text.buildText
 import net.greemdev.meteor.util.text.textOf
 import net.minecraft.text.Text
 import java.util.function.Consumer
+import kotlin.text.contains
 
 @Suppress("ObjectPropertyName")
 private val _defaultTextMapper: Mapper<Notification, Text> = { n ->
@@ -61,50 +62,66 @@ class NotificationBuilder() {
             _c = value.awt()
         }
 
-    @JvmField
-    val presets = Presets(this)
-
-    class Presets(val b: NotificationBuilder) {
-        fun module(module: Module, isNowOn: Boolean) {
-            b._t = "&z${module.title}&r: ${if (isNowOn) "&aON" else "&4OFF"}"
-            b.color = if (isNowOn) MeteorColor.GREEN else MeteorColor.RED
-            b.event = NotificationEvent.ModuleToggled(module)
-            b.source = NotificationSource.Module
+    companion object {
+        @JvmStatic
+        fun module(module: Module, isNowOn: Boolean): NotificationBuilder {
+            return NotificationBuilder().apply {
+                _t = "&z${module.title}&r: ${if (isNowOn) "&aON" else "&4OFF"}"
+                color = if (isNowOn) MeteorColor.GREEN else MeteorColor.RED
+                event = NotificationEvent.ModuleToggled(module)
+                source = NotificationSource.Module
+            }
         }
 
-        fun packet(typeName: String) {
-            b._t = "${if (typeName.contains("C2S")) "C2S " else if (typeName.contains("S2C")) "S2C " else ""}packet cancelled"
-            b.description = typeName.removeSuffix("Packet").replace("C2S", "").replace("S2C", "")
-            b._c = ChatColor.darkRed.asAwt()
+        @JvmStatic
+        fun packet(typeName: String): NotificationBuilder {
+            return NotificationBuilder().apply {
+                _t = "${if (typeName.contains("C2S")) "C2S " else if (typeName.contains("S2C")) "S2C " else ""}packet cancelled"
+                description = typeName.removeSuffix("Packet").replace("C2S", "").replace("S2C", "")
+                _c = ChatColor.darkRed.asAwt()
+                source = NotificationSource.Notifier
+            }
         }
 
-        fun macro(macro: Macro, color: AwtColor) {
-            b._t = "&zMacro Triggered"
-            b.description = macro.name()
-            b._c = color
-            b.source = NotificationSource.Notifier
+        @JvmStatic
+        fun macro(macro: Macro, color: AwtColor): NotificationBuilder {
+            return NotificationBuilder().apply {
+                _t = "&zMacro Triggered"
+                description = macro.name()
+                _c = color
+                source = NotificationSource.Notifier
+            }
         }
     }
 
-    fun textMapper(mapper: Mapper<Notification, Text>) {
+    fun textMapper(mapper: Mapper<Notification, Text>): NotificationBuilder {
         asText = mapper
+        return this
     }
 
-    fun fallbackPredicate(predicate: Getter<Boolean>) {
+    fun fallbackPredicate(predicate: Getter<Boolean>): NotificationBuilder {
         fallbackPredicate = predicate
+        return this
     }
 
     @JvmName("ktFallback")
-    fun fallback(action: ValueAction<Text>) {
+    fun fallback(action: ValueAction<Text>): NotificationBuilder {
         fallback = action
+        return this
     }
 
     @JvmName("fallback")
-    fun `java-fallback`(action: Consumer<Text>) {
+    fun `java-fallback`(action: Consumer<Text>): NotificationBuilder {
         fallback = action.kotlin
+        return this
     }
 
-    fun build() = Notification(title, description, _c, event, source, asText)
+    fun build(): Notification {
+        if (fallbackPredicate != null && fallback == null) {
+            error("Cannot create a notification with a fallback predicate and no fallback.")
+        }
+        return Notification(title, description, _c, event, source, asText)
+    }
 
     fun send() = build().send()
     fun sendOrFallback() = build().sendOrFallback()
@@ -153,4 +170,10 @@ class Notification @JvmOverloads constructor(
     fun sendOrElse(func: Consumer<Notification>) = sendOrRun(func::accept)
 
     fun sendOrFallback() = notifications.sendOrFallback(this)
+
+    companion object {
+        @JvmStatic
+        fun create(initializer: Consumer<NotificationBuilder>): Notification =
+            NotificationBuilder().apply(initializer.kotlin).build()
+    }
 }

@@ -177,12 +177,12 @@ class ButtonWidgetBuilder {
     }
 
     fun width(value: Int): ButtonWidgetBuilder {
-        x = value
+        width = value
         return this
     }
 
     fun height(value: Int): ButtonWidgetBuilder {
-        x = value
+        height = value
         return this
     }
 

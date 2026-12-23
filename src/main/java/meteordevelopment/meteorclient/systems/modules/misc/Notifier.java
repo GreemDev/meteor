@@ -20,10 +20,9 @@ import meteordevelopment.meteorclient.systems.modules.Module;
 import meteordevelopment.meteorclient.utils.entity.fakeplayer.FakePlayerEntity;
 import meteordevelopment.meteorclient.utils.player.ChatUtils;
 import meteordevelopment.orbit.EventHandler;
-import net.greemdev.meteor.hud.notification.Notification;
+import net.greemdev.meteor.hud.element.NotificationSource;
+import net.greemdev.meteor.hud.notification.NotificationBuilder;
 import net.greemdev.meteor.util.Strings;
-import net.greemdev.meteor.util.text.ChatColor;
-import net.greemdev.meteor.util.text.FormattedText;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.player.PlayerEntity;
@@ -33,9 +32,6 @@ import net.minecraft.util.Formatting;
 import java.util.Random;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
-
-import static meteordevelopment.meteorclient.utils.player.ChatUtils.formatCoords;
-import static net.greemdev.meteor.util.accessors.text;
 
 public class Notifier extends Module {
     private final SettingGroup sgTotemPops = settings.createGroup("Totem Pops");
@@ -127,30 +123,24 @@ public class Notifier extends Module {
 
         if (event.entity instanceof PlayerEntity) {
             if ((!visualRangeIgnoreFriends.get() || !Friends.get().isFriend(((PlayerEntity) event.entity))) && (!visualRangeIgnoreFakes.get() || !(event.entity instanceof FakePlayerEntity))) {
-                Notification.notifier(
-                    "&zNotifier",
-                    "&f%s&7 has entered your visual range.".formatted(event.entity.getEntityName()),
-                    color
-                ).sendOrElse((n) ->
-                    ChatUtils.sendMsg(event.entity.getId() + 100, Formatting.GRAY, "(highlight)%s(default) has entered your visual range!", event.entity.getEntityName())
-                );
+                new NotificationBuilder(b -> {
+                    b.setTitle("&zNotifier");
+                    b.setDescription("&f%s&7 has entered your visual range.".formatted(event.entity.getEntityName()));
+                    b.setSource(NotificationSource.Notifier);
+                    b.setColor(color);
+                    b.fallback(ignored -> ChatUtils.sendMsg(event.entity.getId() + 100, Formatting.GRAY, "(highlight)%s(default) has entered your visual range!", event.entity.getEntityName()));
+                }).sendOrFallback();
             }
         } else {
             var pos = event.entity.getPos();
 
-            Notification.notifier(
-                "&zNotifier",
-                "&f%s&7 has spawned at (%s, %s, %s).".formatted(event.entity.getType().getName().getString(), (int) pos.x, (int) pos.y, (int) pos.z),
-                color
-            ).sendOrElse((n) ->
-                info(text(txt -> {
-                    txt.addString(event.entity.getType().getName().getString());
-                    txt.colored(ChatColor.white);
-                    txt.addString(" has spawned at ", ChatColor.grey);
-                    txt.addText(formatCoords(pos));
-                    txt.addString(".", ChatColor.grey);
-                }))
-            );
+            new NotificationBuilder(b -> {
+                b.setTitle("&zNotifier");
+                b.setDescription("&f%s&7 has spawned at (%s, %s, %s).".formatted(event.entity.getType().getName().getString(), (int) pos.x, (int) pos.y, (int) pos.z));
+                b.setSource(NotificationSource.Notifier);
+                b.setColor(color);
+                b.fallback(this::info);
+            }).sendOrFallback();
         }
     }
 
@@ -161,29 +151,23 @@ public class Notifier extends Module {
 
         if (event.entity instanceof PlayerEntity) {
             if ((!visualRangeIgnoreFriends.get() || !Friends.get().isFriend(((PlayerEntity) event.entity))) && (!visualRangeIgnoreFakes.get() || !(event.entity instanceof FakePlayerEntity))) {
-                Notification.notifier(
-                    "&zNotifier",
-                    "&f%s&7 has left your visual range.".formatted(event.entity.getEntityName()),
-                    color
-                ).sendOrElse((n) ->
-                    ChatUtils.sendMsg(event.entity.getId() + 100, Formatting.GRAY, "(highlight)%s(default) has left your visual range!", event.entity.getEntityName())
-                );
+                new NotificationBuilder(b -> {
+                    b.setTitle("&zNotifier");
+                    b.setDescription("&f%s&7 has left your visual range.".formatted(event.entity.getEntityName()));
+                    b.setSource(NotificationSource.Notifier);
+                    b.setColor(color);
+                    b.fallback(ignored -> ChatUtils.sendMsg(event.entity.getId() + 100, Formatting.GRAY, "(highlight)%s(default) has left your visual range!", event.entity.getEntityName()));
+                }).sendOrFallback();
             }
         } else {
             var pos = event.entity.getPos();
-                Notification.notifier(
-                    "&zNotifier",
-                    "&f%s&7 has despawned at (%s, %s, %s).".formatted(event.entity.getType().getName().getString(), (int) pos.x, (int) pos.y, (int) pos.z),
-                    color
-                ).sendOrElse(n ->
-                    info(text(txt -> {
-                        txt.addString(event.entity.getType().getName().getString());
-                        txt.colored(ChatColor.white);
-                        txt.addString(" has despawned at ", ChatColor.grey);
-                        txt.addText(formatCoords(pos));
-                        txt.addString(".", ChatColor.grey);
-                    }))
-                );
+            new NotificationBuilder(b -> {
+                b.setTitle("&zNotifier");
+                b.setDescription("&f%s&7 has despawned at (%s, %s, %s).".formatted(event.entity.getType().getName().getString(), (int) pos.x, (int) pos.y, (int) pos.z));
+                b.setSource(NotificationSource.Notifier);
+                b.setColor(color);
+                b.fallback(this::info);
+            }).sendOrFallback();
         }
     }
 
@@ -220,13 +204,13 @@ public class Notifier extends Module {
         synchronized (totemPopMap) {
             var pops = new AtomicInteger(totemPopMap.getOrDefault(entity.getUuid(), 0));
             totemPopMap.put(entity.getUuid(), pops.incrementAndGet());
-            Notification.notifier(
-                "&zNotifier",
-                "&f%s&7 popped&z%d&r%s.".formatted(entity.getEntityName(), pops.get(), Strings.pluralize("totem", pops.get(), false)),
-                color
-            ).sendOrElse(n ->
-                ChatUtils.sendMsg(getChatId(entity), Formatting.GRAY, "(highlight)%s (default)popped (highlight)%d (default)%s.", entity.getEntityName(), pops, Strings.pluralize("totem", pops))
-            );
+            new NotificationBuilder(b -> {
+                b.setTitle("&zNotifier");
+                b.setDescription("&f%s&7 popped &z%d &r%s.".formatted(entity.getEntityName(), pops.get(), Strings.pluralize("totem", pops.get())));
+                b.setSource(NotificationSource.Notifier);
+                b.setColor(color);
+                b.fallback(ignored -> ChatUtils.sendMsg(getChatId(entity), Formatting.GRAY, "(highlight)%s (default)popped (highlight)%d (default)%s.", entity.getEntityName(), pops, Strings.pluralize("totem", pops)));
+            }).sendOrFallback();
         }
     }
 
@@ -240,13 +224,13 @@ public class Notifier extends Module {
                 if (player.deathTime > 0 || player.getHealth() <= 0) {
                     int pops = totemPopMap.removeInt(player.getUuid());
 
-                    Notification.notifier(
-                        "&zNotifier",
-                        "&f%s&7 died after popping &z%d&r %s.".formatted(player.getEntityName(), pops, Strings.pluralize("totem", pops)),
-                        color
-                    ).sendOrElse(n ->
-                        ChatUtils.sendMsg(getChatId(player), Formatting.GRAY, "(highlight)%s (default)died after popping (highlight)%d (default)%s.", player.getEntityName(), pops, Strings.pluralize("totem", pops))
-                    );
+                    new NotificationBuilder(b -> {
+                        b.setTitle("&zNotifier");
+                        b.setDescription("&f%s&7 died after popping &z%d&r %s.".formatted(player.getEntityName(), pops, Strings.pluralize("totem", pops)));
+                        b.setSource(NotificationSource.Notifier);
+                        b.setColor(color);
+                        b.fallback(ignored -> ChatUtils.sendMsg(getChatId(player), Formatting.GRAY, "(highlight)%s (default)died after popping (highlight)%d (default)%s.", player.getEntityName(), pops, Strings.pluralize("totem", pops)));
+                    }).sendOrFallback();
 
                     chatIdMap.removeInt(player.getUuid());
                 }

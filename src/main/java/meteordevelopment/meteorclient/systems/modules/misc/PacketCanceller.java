@@ -15,11 +15,9 @@ import meteordevelopment.meteorclient.systems.modules.Module;
 import meteordevelopment.meteorclient.utils.network.PacketUtils;
 import meteordevelopment.orbit.EventHandler;
 import meteordevelopment.orbit.EventPriority;
-import net.greemdev.meteor.hud.element.NotificationHud;
-import net.greemdev.meteor.hud.notification.Notification;
+import net.greemdev.meteor.hud.notification.NotificationBuilder;
 import net.greemdev.meteor.hud.notification.Notifications;
 import net.minecraft.network.Packet;
-import net.minecraft.network.listener.PacketListener;
 
 import java.util.Set;
 
@@ -44,7 +42,7 @@ public class PacketCanceller extends Module {
         .name("send-notifications")
         .description("Send notifications when a packet is cancelled.")
         .defaultValue(true)
-        .visible(Notifications::active)
+        .visible(Notifications.getNotifications()::isActive)
         .build()
     );
 
@@ -69,8 +67,9 @@ public class PacketCanceller extends Module {
     }
 
     private void sendNotification(Packet<?> packet) {
-        if (notifications.get())
-            Notification.packet(packet.getClass().getSimpleName()).send();
+        if (notifications.get()) {
+            NotificationBuilder.packet(packet.getClass().getSimpleName()).send();
+        }
     }
 
 }

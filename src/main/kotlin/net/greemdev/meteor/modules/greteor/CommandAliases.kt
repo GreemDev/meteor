@@ -57,7 +57,7 @@ object CommandAliases : GModule(
                 runCatching {
                     name to MeteorStarscript.run(script)
                 }.apply {
-                    onFailureOf<StarscriptError> {
+                    onFailureOf(StarscriptError::class) {
                         error("Command script failed: ${it.message}")
                     }
                 }.getOrNull()

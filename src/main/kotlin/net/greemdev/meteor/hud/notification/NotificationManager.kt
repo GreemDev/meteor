@@ -8,7 +8,6 @@ package net.greemdev.meteor.hud.notification
 
 import net.greemdev.meteor.*
 import net.greemdev.meteor.hud.element.NotificationHud
-import net.greemdev.meteor.util.*
 import net.greemdev.meteor.util.meteor.*
 import net.greemdev.meteor.util.text.ChatColor
 import java.awt.Color
@@ -41,13 +40,16 @@ abstract class NotificationManager {
         if (NotificationHud.getOrNull()?.allowsSource(n.source) == true &&
             (n.event !is NotificationEvent.ModuleToggled || NotificationHud.get().allowsModule(n.event.module))
         ) {
-            if (n.send() and overrideChatFeedback())
+            if (n.send())
                 return
         }
 
-        if (n.fallbackPredicate != null && n.fallback != null) {
-            if (n.fallbackPredicate.invoke()) {
-                n.fallback.invoke(n.asText())
+        if (n.fallbackPredicate != null || n.fallback != null) {
+            if (n.fallbackPredicate == null) {
+                n.fallback!!.invoke(n.asText())
+            }
+            else if (n.fallbackPredicate?.invoke() == true) {
+                n.fallback!!.invoke(n.asText())
             }
         }
     }

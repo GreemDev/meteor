@@ -1,6 +1,4 @@
 
-# This branch is now deprecated and no longer compiles due to Meteor's maven missing older dependencies. Please use a newer branch.
-
 <p align="center">
 <img src="https://meteorclient.com/icon.png" alt="meteor-client-logo" width="50%"/>
 </p>
@@ -21,6 +19,20 @@
 ## Building
 - Clone this repository
 - Run `./gradlew build`
+
+If you want to make your own changes, use IntelliJ 2023.3.8:
+- macOS (Apple Silicon): [ideaIC-2023.3.8-aarch64.dmg](https://download.jetbrains.com/idea/ideaIC-2023.3.8-aarch64.dmg)
+- macOS (Intel): [ideaIC-2023.3.8.dmg](https://download.jetbrains.com/idea/ideaIC-2023.3.8-aarch64.dmg)
+- Linux (x64): [ideaIC-2023.3.8.tar.gz](https://download.jetbrains.com/idea/ideaIC-2023.3.8.tar.gz)
+- Linux (arm64): [ideaIC-2023.3.8-aarch64.tar.gz](https://download.jetbrains.com/idea/ideaIC-2023.3.8-aarch64.tar.gz)
+- Windows (x64): [ideaIC-2023.3.8.exe](https://download.jetbrains.com/idea/ideaIC-2023.3.8.exe)
+- Windows (arm64): [ideaIC-2023.3.8-aarch64.exe](https://download.jetbrains.com/idea/ideaIC-2023.3.8-aarch64.exe)
+- Windows (x64, .zip): [ideaIC-2023.3.8.win.zip](https://download.jetbrains.com/idea/ideaIC-2023.3.8.win.zip)
+
+An older version is required because I use context receivers in Kotlin, which was experimental in 1.7.22, 
+but was removed and reintroduced as a slightly different feature; and the modern IJ Kotlin plugin just does *not* handle it properly.
+
+Additionally, I must list the download links myself because the official website that hosts these same links redirects you to the main IJ product page after a few seconds. ([more info](https://gist.github.com/GreemDev/921e9fad665953c9c0c316a5d2f77e27))
 
 ## Installation
 Follow the guide on the official Meteor Client website, [here](https://meteorclient.com/installation).
