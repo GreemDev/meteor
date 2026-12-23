@@ -10,11 +10,12 @@ import meteordevelopment.meteorclient.renderer.Mesh
 import meteordevelopment.meteorclient.renderer.Renderer2D
 import meteordevelopment.meteorclient.renderer.Renderer2D.*
 import meteordevelopment.meteorclient.utils.render.color.Color
+import net.minecraft.util.math.MathHelper
 import org.lwjgl.system.MemoryUtil
 import kotlin.math.*
 
 const val circleNone = 0.0
-const val circleQuarter = PI / 2
+const val circleQuarter = MathHelper.HALF_PI
 const val circleHalf = circleQuarter * 2
 const val circle3Quarter = circleQuarter * 3
 
