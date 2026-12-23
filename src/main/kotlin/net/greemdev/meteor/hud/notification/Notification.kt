@@ -89,7 +89,7 @@ class NotificationBuilder() {
                 _t = "&zMacro Triggered"
                 description = macro.name()
                 _c = color
-                source = NotificationSource.Notifier
+                source = NotificationSource.Macro
             }
         }
     }
@@ -165,10 +165,6 @@ class Notification @JvmOverloads constructor(
     override fun hashCode() = hashOf(title, description, color, source)
 
     fun send() = notifications.send(this)
-    fun sendOrRun(altMessage: String, func: Notification.(String) -> Unit) = notifications.sendOrRun(this, altMessage) { this.func(it) }
-    fun sendOrRun(func: Notification.() -> Unit) = notifications.sendOrRun(this, "") { this.func() }
-    fun sendOrElse(func: Consumer<Notification>) = sendOrRun(func::accept)
-
     fun sendOrFallback() = notifications.sendOrFallback(this)
 
     companion object {
