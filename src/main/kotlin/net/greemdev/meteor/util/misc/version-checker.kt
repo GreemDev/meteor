@@ -12,7 +12,7 @@ import net.greemdev.meteor.util.Http
 
 object GVersioning {
 
-    const val upstreamGradleProperties = "https://raw.githubusercontent.com/GreemDev/meteor/main/gradle.properties"
+    const val upstreamGradleProperties = "https://raw.githubusercontent.com/GreemDev/meteor/refs/heads/greteor-1.19/gradle.properties"
 
     @JvmStatic
     fun loadLatestRevision() {
