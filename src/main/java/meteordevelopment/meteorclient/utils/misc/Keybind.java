@@ -71,11 +71,18 @@ public class Keybind implements ISerializable<Keybind>, ICopyable<Keybind> {
     }
 
     public boolean matches(KeyEvent event) {
-        return ((event.action == KeyAction.Release && onRelease) || (event.action == KeyAction.Press && !onRelease)) && matches(true, event.key);
+        return matches(true, event.key, event.action == KeyAction.Press);
     }
 
     public boolean matches(MouseButtonEvent event) {
-        return ((event.action == KeyAction.Release && onRelease) || (event.action == KeyAction.Press && !onRelease)) && matches(false, event.button);
+        return matches(false, event.button, event.action == KeyAction.Press);
+    }
+
+    public boolean matches(boolean isKey, int value, boolean isPress) {
+        if (isPress && onRelease) return false;
+        if (!isPress && !onRelease) return false;
+
+        return matches(isKey, value);
     }
 
     public boolean matches(boolean isKey, int value) {

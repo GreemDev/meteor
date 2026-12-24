@@ -12,7 +12,6 @@ import com.mojang.serialization.Lifecycle;
 import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.events.game.GameJoinedEvent;
 import meteordevelopment.meteorclient.events.game.GameLeftEvent;
-import meteordevelopment.meteorclient.events.game.OpenScreenEvent;
 import meteordevelopment.meteorclient.events.meteor.ActiveModulesChangedEvent;
 import meteordevelopment.meteorclient.events.meteor.KeyEvent;
 import meteordevelopment.meteorclient.events.meteor.ModuleBindChangedEvent;
@@ -51,6 +50,7 @@ import net.minecraft.util.registry.Registry;
 import net.minecraft.util.registry.RegistryEntry;
 import net.minecraft.util.registry.RegistryEntryList;
 import net.minecraft.util.registry.RegistryKey;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 
@@ -267,7 +267,7 @@ public class Modules extends System<Modules> {
     private void onAction(boolean isKey, int value, boolean isPress) {
         if (mc.currentScreen == null && !Input.isKeyPressed(GLFW.GLFW_KEY_F3)) {
             for (Module module : moduleInstances.values()) {
-                if (module.keybind.matches(isKey, value) && (isPress || module.keybind.onRelease)) {
+                if (module.keybind.matches(isKey, value, isPress)) {
                     module.toggle();
                     module.sendToggledMsg();
                 }
@@ -276,18 +276,6 @@ public class Modules extends System<Modules> {
     }
 
     // End of binding
-
-    @EventHandler(priority = EventPriority.HIGHEST + 1)
-    private void onOpenScreen(OpenScreenEvent event) {
-        if (!Utils.canUpdate()) return;
-
-        for (Module module : moduleInstances.values()) {
-            if (module.keybind.onRelease && module.isActive()) {
-                module.toggle();
-                module.sendToggledMsg();
-            }
-        }
-    }
 
     @EventHandler
     private void onGameJoined(GameJoinedEvent event) {
@@ -634,6 +622,7 @@ public class Modules extends System<Modules> {
         }
 
         @Override
+        @NotNull
         public Iterator<Module> iterator() {
             return new ModuleIterator();
         }
