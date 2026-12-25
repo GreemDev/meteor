@@ -7,8 +7,6 @@
 package net.greemdev.meteor.type
 
 import meteordevelopment.meteorclient.utils.misc.MeteorIdentifier
-import net.greemdev.meteor.optionalOf
-import java.util.Optional
 
 enum class StringComparisonType {
     Equals,
@@ -77,9 +75,9 @@ enum class ColorSettingScreenMode {
     fun isAll() = this == All
 }
 
-enum class ChatLogo {
-    Meteor,
-    Greteor,
+enum class ChatLogo(@JvmField val resource: MeteorIdentifier? = null) {
+    Meteor(MeteorIdentifier("textures/icons/chat/meteor.png")),
+    Greteor(MeteorIdentifier("textures/icons/chat/greteor.png")),
     None;
 
     override fun toString() = when (this) {
@@ -88,13 +86,5 @@ enum class ChatLogo {
         None -> "No logo"
     }
 
-    fun allowsLogo() = this != None
-
-    fun icon() = optionalOf(
-        when (this) {
-            Meteor -> MeteorIdentifier("textures/icons/chat/meteor.png")
-            Greteor -> MeteorIdentifier("textures/icons/chat/greteor.png")
-            else -> null
-        }
-    )
+    fun hasLogo() = resource != null
 }

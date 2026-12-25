@@ -64,6 +64,7 @@ public class BetterChat extends Module {
         .name("player-heads")
         .description("Displays player heads next to their messages.")
         .defaultValue(true)
+        .visible(() -> mc.options.getChatScale().getValue() == 1.0)
         .build()
     );
 

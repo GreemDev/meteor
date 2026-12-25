@@ -14,7 +14,7 @@ import meteordevelopment.meteorclient.systems.modules.Modules;
 import meteordevelopment.meteorclient.systems.modules.misc.BetterChat;
 import meteordevelopment.meteorclient.utils.misc.MeteorIdentifier;
 import meteordevelopment.meteorclient.utils.misc.text.StringCharacterVisitor;
-import net.minecraft.client.MinecraftClient;
+import net.greemdev.meteor.type.ChatLogo;
 import net.minecraft.client.gui.DrawableHelper;
 import net.minecraft.client.gui.hud.ChatHud;
 import net.minecraft.client.gui.hud.ChatHudLine;
@@ -25,7 +25,6 @@ import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.text.OrderedText;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
-import net.minecraft.util.math.MathHelper;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -42,8 +41,11 @@ import static meteordevelopment.meteorclient.MeteorClient.mc;
 
 @Mixin(ChatHud.class)
 public abstract class ChatHudMixin implements IChatHud {
-    private static final Pattern METEOR_PREFIX_REGEX = Pattern.compile("^\\s{0,2}(<[0-9]{1,2}:[0-9]{1,2}>\\s)?\\[Meteor\\]");
-    private static final Pattern BARITONE_PREFIX_REGEX = Pattern.compile("^\\s{0,2}(<[0-9]{1,2}:[0-9]{1,2}>\\s)?\\[Baritone\\]");
+    @Unique
+    private static final Pattern METEOR_PREFIX_REGEX = Pattern.compile("^\\s{0,2}(<[0-9]{1,2}:[0-9]{1,2}>\\s)?\\[Meteor]");
+    @Unique
+    private static final Pattern BARITONE_PREFIX_REGEX = Pattern.compile("^\\s{0,2}(<[0-9]{1,2}:[0-9]{1,2}>\\s)?\\[Baritone]");
+    @Unique
     private static final Identifier BARITONE_CHAT_ICON = new MeteorIdentifier("textures/icons/chat/baritone.png");
 
     @Shadow @Final private List<ChatHudLine<OrderedText>> visibleMessages;
@@ -70,14 +72,14 @@ public abstract class ChatHudMixin implements IChatHud {
     }
 
     @Redirect(method = "addMessage(Lnet/minecraft/text/Text;IIZ)V", at = @At(value = "INVOKE", target = "Ljava/util/List;size()I"))
-    private int addMessageListSizeProxy(List<ChatHudLine> list) {
+    private int addMessageListSizeProxy(@SuppressWarnings("rawtypes") List<ChatHudLine> list) {
         BetterChat betterChat = Modules.get().get(BetterChat.class);
         return betterChat.isLongerChat() && betterChat.getChatLength() >= 100 ? 1 : list.size();
     }
 
     @Inject(method = "render", at = @At("TAIL"))
     private void onRender(MatrixStack matrices, int tickDelta, CallbackInfo ci) {
-        if (!Modules.get().get(BetterChat.class).displayPlayerHeads()) return;
+        if (!Modules.get().get(BetterChat.class).displayPlayerHeads() || getChatScale() != 1.0) return;
         if (mc.options.getChatVisibility().getValue() == ChatVisibility.HIDDEN) return;
         int maxLineCount = mc.inGameHud.getChatHud().getVisibleLineCount();
 
@@ -85,14 +87,10 @@ public abstract class ChatHudMixin implements IChatHud {
         double g = 9.0D * (mc.options.getChatLineSpacing().getValue() + 1.0D);
         double h = -8.0D * (mc.options.getChatLineSpacing().getValue() + 1.0D) + 4.0D * mc.options.getChatLineSpacing().getValue() + 8.0D;
 
-        float chatScale = (float) this.getChatScale();
-        float scaledHeight = mc.getWindow().getScaledHeight();
-
         matrices.push();
-        matrices.scale(chatScale, chatScale, 1.0f);
-        matrices.translate(2.0f, MathHelper.floor((scaledHeight - 40) / chatScale) - g - 0.1f, 10.0f);
+        matrices.translate(2, -0.1f, 10);
         RenderSystem.enableBlend();
-        for (int m = 0; m + this.scrolledLines < this.visibleMessages.size() && m < maxLineCount; ++m) {
+        for(int m = 0; m + this.scrolledLines < this.visibleMessages.size() && m < maxLineCount; ++m) {
             ChatHudLine<OrderedText> chatHudLine = this.visibleMessages.get(m + this.scrolledLines);
             if (chatHudLine != null) {
                 int x = tickDelta - chatHudLine.getCreationTick();
@@ -102,14 +100,13 @@ public abstract class ChatHudMixin implements IChatHud {
                         double s = ((double)(-m) * g);
                         StringCharacterVisitor visitor = new StringCharacterVisitor();
                         chatHudLine.getText().accept(visitor);
-                        drawIcon(matrices, visitor.result.toString(), (int)(s + h), (float)(o * d));
+                        drawRelevantIcon(matrices, visitor.result.toString(), (int)(s + h), (float)(o * d));
                     }
                 }
             }
         }
         RenderSystem.disableBlend();
         matrices.pop();
-
     }
 
     @Override
@@ -117,6 +114,7 @@ public abstract class ChatHudMixin implements IChatHud {
         addMessage(message, messageId, timestamp, refresh);
     }
 
+    @Unique
     private boolean isChatFocused() {
         return mc.currentScreen instanceof ChatScreen;
     }
@@ -132,25 +130,30 @@ public abstract class ChatHudMixin implements IChatHud {
     @Shadow
     public abstract double getChatScale();
 
-    private void drawIcon(MatrixStack matrices, String line, int y, float opacity) {
-        if (Config.get().chatLogo.get().allowsLogo() && METEOR_PREFIX_REGEX.matcher(line).find()) {
-            RenderSystem.setShaderTexture(0, Config.get().chatLogo.get().icon().orElseThrow());
-            matrices.push();
-            RenderSystem.setShaderColor(1, 1, 1, opacity);
-            matrices.translate(0, y, 0);
-            matrices.scale(0.125f, 0.125f, 1);
-            DrawableHelper.drawTexture(matrices, 0, 0, 0f, 0f, 64, 64, 64, 64);
-            RenderSystem.setShaderColor(1, 1, 1, 1);
-            matrices.pop();
-        } else if (BARITONE_PREFIX_REGEX.matcher(line).find()) {
-            RenderSystem.setShaderTexture(0, BARITONE_CHAT_ICON);
-            matrices.push();
-            RenderSystem.setShaderColor(1, 1, 1, opacity);
-            matrices.translate(0, y, 10);
-            matrices.scale(0.125f, 0.125f, 1);
-            DrawableHelper.drawTexture(matrices, 0, 0, 0f, 0f, 64, 64, 64, 64);
-            RenderSystem.setShaderColor(1, 1, 1, 1);
-            matrices.pop();
+    @Shadow
+    public abstract void render(MatrixStack matrices, int tickDelta);
+
+    @Unique
+    private void render64x64(MatrixStack matrices, Identifier resource, int y, int z, float opacity) {
+        RenderSystem.setShaderTexture(0, resource);
+        matrices.push();
+        RenderSystem.setShaderColor(1, 1, 1, opacity);
+        matrices.translate(0, y, z);
+        matrices.scale(0.125f, 0.125f, 1);
+        DrawableHelper.drawTexture(matrices, 0, 0, 0f, 0f, 64, 64, 64, 64);
+        RenderSystem.setShaderColor(1, 1, 1, 1);
+        matrices.pop();
+    }
+
+    @Unique
+    private void drawRelevantIcon(MatrixStack matrices, String line, int y, float opacity) {
+        ChatLogo logo = Config.get().chatLogo.get();
+        if (logo.hasLogo()) {
+            if (METEOR_PREFIX_REGEX.matcher(line).find()) {
+                render64x64(matrices, logo.resource, y, 0, opacity);
+            } else if (BARITONE_PREFIX_REGEX.matcher(line).find()) {
+                render64x64(matrices, BARITONE_CHAT_ICON, y, 10, opacity);
+            }
         } else {
             Identifier skin = getMessageTexture(line);
             if (skin != null) {
@@ -163,6 +166,7 @@ public abstract class ChatHudMixin implements IChatHud {
         }
     }
 
+    @Unique
     private static Identifier getMessageTexture(String message) {
         if (mc.getNetworkHandler() == null) return null;
         for (String part : message.split("(§.)|[^\\w]")) {
