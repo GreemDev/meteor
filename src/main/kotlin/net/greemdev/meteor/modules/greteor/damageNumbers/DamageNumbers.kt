@@ -149,7 +149,7 @@ object DamageNumbers : GModule(
     }
 
     @EventHandler
-    private fun postTick(event: TickEvent.Post) {
+    private fun postTick(@Suppress("UNUSED_PARAMETER") ignored: TickEvent.Post) {
         EntityState.tick()
         tick()
     }

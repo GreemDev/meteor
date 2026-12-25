@@ -48,7 +48,7 @@ abstract class NotificationManager {
             if (n.fallbackPredicate == null) {
                 n.fallback!!.invoke(n.asText())
             }
-            else if (n.fallbackPredicate?.invoke() == true) {
+            else if (n.fallbackPredicate.invoke()) {
                 n.fallback!!.invoke(n.asText())
             }
         }

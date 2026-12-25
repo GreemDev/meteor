@@ -177,7 +177,7 @@ object MinecraftPresence : GModule("minecraft-presence", "Displays Minecraft as 
     }
 
     @EventHandler
-    private fun screenOpened(ignored: OpenScreenEvent) {
+    private fun screenOpened(@Suppress("UNUSED_PARAMETER") ignored: OpenScreenEvent) {
         if (!minecraft.isInGame())
             lastInMainMenu = false
     }
@@ -196,7 +196,7 @@ object MinecraftPresence : GModule("minecraft-presence", "Displays Minecraft as 
 
 
     @EventHandler
-    private fun afterTick(ignored: TickEvent.Post) {
+    private fun afterTick(@Suppress("UNUSED_PARAMETER") ignored: TickEvent.Post) {
         var update = false
 
 
