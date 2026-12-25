@@ -6,7 +6,7 @@
 package net.greemdev.meteor.util.meteor.starscript
 
 import meteordevelopment.meteorclient.utils.misc.MeteorStarscript
-import meteordevelopment.starscript.Starscript
+import org.meteordev.starscript.Starscript
 import net.greemdev.meteor.util.*
 import net.greemdev.meteor.util.meteor.starscript.api.*
 import net.greemdev.meteor.util.misc.clamp

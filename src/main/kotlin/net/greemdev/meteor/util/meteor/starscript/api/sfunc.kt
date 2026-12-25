@@ -3,12 +3,14 @@
  * Copyright (c) Meteor Development.
  */
 
+@file:Suppress("unused")
+
 package net.greemdev.meteor.util.meteor.starscript.api
 
-import meteordevelopment.starscript.Starscript
-import meteordevelopment.starscript.utils.StarscriptError
-import meteordevelopment.starscript.value.Value
-import meteordevelopment.starscript.value.ValueMap
+import org.meteordev.starscript.Starscript
+import org.meteordev.starscript.utils.StarscriptError
+import org.meteordev.starscript.value.Value
+import org.meteordev.starscript.value.ValueMap
 import net.greemdev.meteor.util.pluralize
 import net.greemdev.meteor.util.string
 
@@ -46,7 +48,7 @@ class StarscriptFunctionContext(val name: String, val starscript: Starscript, va
         return this
     }
 
-    fun<T> nextArg(type: ArgType<T>, customError: String? = null): T = starscript.popArg(argPos++, name, type, customError)
+    private fun<T> nextArg(type: ArgType<T>, customError: String? = null): T = starscript.popArg(argPos++, name, type, customError)
     fun nextBoolean(customError: String? = null) = nextArg(ArgType.Boolean, customError)
     fun nextString(customError: String? = null) = nextArg(ArgType.String, customError)
     fun nextNumber(customError: String? = null) = nextArg(ArgType.Number, customError)

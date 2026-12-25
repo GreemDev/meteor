@@ -2,14 +2,14 @@
  * This file is part of the Meteor Client distribution (https://github.com/MeteorDevelopment/meteor-client).
  * Copyright (c) Meteor Development.
  */
-@file:Suppress("FunctionName") //factory functions
+@file:Suppress("FunctionName", "unused") //factory functions & API
 
 package net.greemdev.meteor.util.meteor.starscript.api
 
-import meteordevelopment.starscript.Starscript
-import meteordevelopment.starscript.value.Value
-import meteordevelopment.starscript.value.ValueMap
-import meteordevelopment.starscript.utils.SFunction
+import org.meteordev.starscript.Starscript
+import org.meteordev.starscript.value.Value
+import org.meteordev.starscript.value.ValueMap
+import org.meteordev.starscript.utils.SFunction
 import net.greemdev.meteor.*
 
 fun Starscript.define(name: String, supplier: Getter<Value>): ValueMap = set(name, supplier)

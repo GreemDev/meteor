@@ -430,7 +430,7 @@ public final class Utils {
     }
 
     public static void pressItemUseKey() {
-        ((IMinecraftClient) mc).useItem();
+        ((IMinecraftClient) mc).meteor$useItem();
     }
 
     public static boolean isShulker(Item item) {

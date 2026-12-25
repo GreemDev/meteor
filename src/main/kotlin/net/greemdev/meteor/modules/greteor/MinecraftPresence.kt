@@ -18,7 +18,7 @@ import meteordevelopment.meteorclient.utils.Utils
 import meteordevelopment.meteorclient.utils.misc.MeteorStarscript
 import meteordevelopment.meteorclient.utils.world.Dimension
 import meteordevelopment.orbit.EventHandler
-import meteordevelopment.starscript.Script
+import org.meteordev.starscript.Script
 import net.greemdev.meteor.GModule
 import net.greemdev.meteor.type.ItemSelectMode
 import net.greemdev.meteor.util.*
@@ -301,20 +301,9 @@ object MinecraftPresence : GModule("minecraft-presence", "Displays Minecraft as 
         lastInMainMenu = !mc.isInGame()
     }
 
-
-
     fun getStateOrNull(className: String?): String? {
         val name = className ?: return null
         return customStates().filter { name.startsWith(it.key) }
             .firstNotNullOfOrNull(Map.Entry<String, String>::value)
     }
-
-    fun registerCustomState(packageName: String, state: String) {
-        customStates()[packageName] = state
-    }
-
-    fun unregisterCustomState(packageName: String) = customStates().remove(packageName) != null
-
 }
-
-private typealias CustomStates = MutableMap<String, String>

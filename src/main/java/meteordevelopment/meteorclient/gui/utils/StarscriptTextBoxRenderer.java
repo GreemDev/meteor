@@ -11,13 +11,12 @@ import meteordevelopment.meteorclient.gui.widgets.input.WTextBox;
 import meteordevelopment.meteorclient.systems.hud.elements.TextHud;
 import meteordevelopment.meteorclient.utils.misc.MeteorStarscript;
 import meteordevelopment.meteorclient.utils.render.color.Color;
-import meteordevelopment.starscript.compiler.Parser;
+import org.meteordev.starscript.compiler.Parser;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class StarscriptTextBoxRenderer implements WTextBox.Renderer {
-    private static final String[] KEYWORDS = { "null", "true", "false", "and", "or" };
     private static final Color RED = new Color(225, 25, 25);
 
     private String lastText;
@@ -37,9 +36,9 @@ public class StarscriptTextBoxRenderer implements WTextBox.Renderer {
     public List<String> getCompletions(String text, int position) {
         List<String> completions = new ArrayList<>();
 
-        MeteorStarscript.ss.getCompletions(text, position, (completion, function) -> {
-            completions.add(function ? completion + "(" : completion);
-        });
+        MeteorStarscript.ss.getCompletions(text, position, (completion, function) ->
+            completions.add(function ? completion + "(" : completion)
+        );
 
         completions.sort(String::compareToIgnoreCase);
 
@@ -170,7 +169,7 @@ public class StarscriptTextBoxRenderer implements WTextBox.Renderer {
                             section = new Section(sb2.toString(), theme.starscriptNumberColor());
                             sb2.setLength(0);
                         } else {
-                            for (String keyword : KEYWORDS) {
+                            for (String keyword : Parser.KEYWORDS) {
                                 if (isKeyword(text, i, keyword)) {
                                     section = new Section(keyword, theme.starscriptKeywordColor());
                                     i += keyword.length() - 1;

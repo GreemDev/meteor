@@ -6,11 +6,10 @@
 package net.greemdev.meteor.modules.greteor
 
 import meteordevelopment.meteorclient.utils.misc.MeteorStarscript
-import meteordevelopment.starscript.Script
-import meteordevelopment.starscript.utils.StarscriptError
+import org.meteordev.starscript.Script
+import org.meteordev.starscript.utils.StarscriptError
 import net.greemdev.meteor.GModule
 import net.greemdev.meteor.onFailureOf
-import net.greemdev.meteor.util.*
 import net.greemdev.meteor.util.meteor.*
 
 object CommandAliases : GModule(

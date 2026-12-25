@@ -10,7 +10,8 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import meteordevelopment.meteorclient.mixin.ClientPlayerEntityAccessor;
 import meteordevelopment.meteorclient.systems.commands.Command;
 import meteordevelopment.meteorclient.utils.misc.MeteorStarscript;
-import meteordevelopment.starscript.Script;
+import net.minecraft.client.network.ClientPlayNetworkHandler;
+import org.meteordev.starscript.Script;
 import net.minecraft.command.CommandSource;
 import net.minecraft.network.message.ChatMessageSigner;
 import net.minecraft.network.message.MessageSignature;
@@ -36,7 +37,12 @@ public class SayCommand extends Command {
 
                     if (message != null && mc.player != null) {
                         MessageSignature messageSignature = ((ClientPlayerEntityAccessor) mc.player)._signChatMessage(ChatMessageSigner.create(mc.player.getUuid()), Text.literal(message));
-                        mc.getNetworkHandler().sendPacket(new ChatMessageC2SPacket(message, messageSignature, false));
+                        ClientPlayNetworkHandler networkHandler = mc.getNetworkHandler();
+                        if (networkHandler != null) {
+                            networkHandler.sendPacket(new ChatMessageC2SPacket(message, messageSignature, false));
+                        } else {
+                            error("Client network handler wasn't available.");
+                        }
                     }
                 }
 
