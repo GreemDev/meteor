@@ -25,6 +25,7 @@ public abstract class CrashReportMixin {
     @Inject(method = "getDetails(Ljava/lang/StringBuilder;)V", at = @At("TAIL"))
     private void onAddDetails(StringBuilder builder, CallbackInfo ci) {
         builder.append("\n\n-- Meteor Client --\n\n");
+        builder.append("Do NOT report this to the original Meteor Client developers. Report only to GreemDev.\n");
         builder.append("Version: ").append(MeteorClient.VERSION).append("\n");
         if (!MeteorClient.BUILD_NUMBER.isEmpty()) {
             builder.append("Build: ").append(MeteorClient.BUILD_NUMBER).append("\n");

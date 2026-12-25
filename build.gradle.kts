@@ -20,12 +20,12 @@ base {
 
 repositories {
     maven {
-        name = "meteor-maven"
-        url = uri("https://maven.meteordev.org/releases")
+        name = "greem-maven"
+        url = uri("https://mvn.greemdev.net/releases")
     }
     maven {
-        name = "meteor-maven-snapshots"
-        url = uri("https://maven.meteordev.org/snapshots")
+        name = "greem-maven-snapshots"
+        url = uri("https://mvn.greemdev.net/snapshots")
     }
     maven {
         name = "ViaVersion"
@@ -258,12 +258,12 @@ publishing {
     }
 
     repositories {
-        maven("https://maven.meteordev.org/snapshots") {
-            name = "meteor-maven"
+        maven("https://mvn.greemdev.net/snapshots") {
+            name = "greemdev-maven-snapshots"
 
             credentials {
-                username = System.getenv("MAVEN_METEOR_ALIAS")
-                password = System.getenv("MAVEN_METEOR_TOKEN")
+                username = System.getenv("MAVEN_AUTH_ALIAS")
+                password = System.getenv("MAVEN_AUTH_TOKEN")
             }
 
             authentication {

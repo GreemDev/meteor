@@ -26,14 +26,10 @@ function sendDiscordWebhook() {
             for (let i in res.commits) {
                 let commit = res.commits[i];
 
-                changes += "\n- [`" + commit.sha.substring(0, 7) + "`](https://github.com/MeteorDevelopment/meteor-client/commit/" + commit.sha + ") *" + commit.commit.message + "*";
+                changes += "\n- [`" + commit.sha.substring(0, 7) + "`](https://github.com/GreemDev/meteor/commit/" + commit.sha + ") *" + commit.commit.message + "*";
                 hasChanges = true;
             }
             if (hasChanges) description += changes;
-
-            if (success) {
-                description += "\n\nVisit our [website](https://meteorclient.com) for download";
-            }
 
             const webhook = {
                 username: "Builds",
@@ -42,7 +38,7 @@ function sendDiscordWebhook() {
                     {
                         title: "Meteor Client " + mcVersion + " build #" + buildNumber,
                         description: description,
-                        url: "https://meteorclient.com",
+                        url: "https://mvn.greemdev.net/#/snapshots",
                             color: success ? 2672680 : 13117480
                     }
                 ]
@@ -58,13 +54,13 @@ function sendDiscordWebhook() {
         });
 }
 
-if (success) {
+/*if (success) {
     fetch("https://meteorclient.com/api/recheckMaven", {
         method: "POST",
         headers: {
             "Authorization": process.env.SERVER_TOKEN
         }
     });
-}
+}*/
 
 sendDiscordWebhook()
