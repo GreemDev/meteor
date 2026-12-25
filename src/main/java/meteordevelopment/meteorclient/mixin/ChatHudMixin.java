@@ -42,8 +42,6 @@ import static meteordevelopment.meteorclient.MeteorClient.mc;
 @Mixin(ChatHud.class)
 public abstract class ChatHudMixin implements IChatHud {
     @Unique
-    private static final Pattern METEOR_PREFIX_REGEX = Pattern.compile("^\\s{0,2}(<[0-9]{1,2}:[0-9]{1,2}>\\s)?\\[Meteor]");
-    @Unique
     private static final Pattern BARITONE_PREFIX_REGEX = Pattern.compile("^\\s{0,2}(<[0-9]{1,2}:[0-9]{1,2}>\\s)?\\[Baritone]");
     @Unique
     private static final Identifier BARITONE_CHAT_ICON = new MeteorIdentifier("textures/icons/chat/baritone.png");
@@ -149,7 +147,7 @@ public abstract class ChatHudMixin implements IChatHud {
     private void drawRelevantIcon(MatrixStack matrices, String line, int y, float opacity) {
         ChatLogo logo = Config.get().chatLogo.get();
         if (logo.hasLogo()) {
-            if (METEOR_PREFIX_REGEX.matcher(line).find()) {
+            if (Config.METEOR_PREFIX_REGEX.matcher(line).find()) {
                 render64x64(matrices, logo.resource, y, 0, opacity);
             } else if (BARITONE_PREFIX_REGEX.matcher(line).find()) {
                 render64x64(matrices, BARITONE_CHAT_ICON, y, 10, opacity);

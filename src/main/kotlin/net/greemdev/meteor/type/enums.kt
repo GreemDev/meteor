@@ -29,18 +29,20 @@ enum class StringComparisonType {
     }
 }
 
-enum class PrefixBrackets(pairing: Pair<String, String>) {
-    Square("[" to "]"),
-    Curly("{" to "}"),
-    Parenthesis("(" to ")"),
-    Angled("<" to ">"),
-    Hashtag("#" to "#"),
-    Separator("|" to "|");
+enum class PrefixBrackets(pairing: Pair<String, String>, escapedPairing: Pair<String, String>) {
+    Square("[" to "]", "\\[" to "]"),
+    Curly("{" to "}", "\\{" to "}"),
+    Parenthesis("(" to ")", "\\(" to "\\)"),
+    Angled("<" to ">", "\\<" to ">"),
+    Hashtag("#" to "#", "\\#" to "#"),
+    Separator("|" to "|", "\\|" to "\\|");
 
     override fun toString() = "$left $right"
 
     val left = pairing.first
     val right = pairing.second
+    val leftEscaped = escapedPairing.first
+    val rightEscaped = escapedPairing.second
 }
 
 enum class ItemSelectMode {

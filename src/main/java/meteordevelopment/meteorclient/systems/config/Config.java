@@ -6,7 +6,6 @@
 package meteordevelopment.meteorclient.systems.config;
 
 import meteordevelopment.meteorclient.MeteorClient;
-import meteordevelopment.meteorclient.gui.utils.StarscriptTextBoxRenderer;
 import meteordevelopment.meteorclient.gui.widgets.WTopBar;
 import meteordevelopment.meteorclient.renderer.Fonts;
 import meteordevelopment.meteorclient.renderer.text.FontFace;
@@ -26,9 +25,11 @@ import net.minecraft.nbt.NbtElement;
 import net.minecraft.nbt.NbtList;
 import net.minecraft.nbt.NbtString;
 import net.minecraft.text.Text;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
 
 import static meteordevelopment.meteorclient.MeteorClient.mc;
 
@@ -134,13 +135,34 @@ public class Config extends System<Config> {
         .description("The prefix to appear before all Meteor chat feedback messages.")
         .defaultValue("Meteor")
         .onChanged(s -> {
-            if (s.equalsIgnoreCase("Baritone")) {
-                ChatUtils.sendMsg(Text.of("You are not allowed to use the Baritone prefix."));
+            if (s.equalsIgnoreCase("Barit") || s.equalsIgnoreCase("Barito") || s.equalsIgnoreCase("Bariton") || s.equalsIgnoreCase("Baritone")) {
+                mc.setScreen(null);
                 resetPrefix();
+                ChatUtils.sendMsg("Config", Text.of("You are not allowed to use the Baritone prefix."));
+                return;
             }
+
+            updateRegex(s, null);
         })
         .build()
     );
+
+    private void resetPrefix() {
+        meteorPrefix.reset();
+    }
+
+    public static final String METEOR_PREFIX_REGEX_PATTERN = "^\\s{0,2}(<[0-9]{1,2}:[0-9]{1,2}>\\s)?%s%s%s";
+    public static Pattern METEOR_PREFIX_REGEX;
+
+    private void updateRegex(@Nullable String prefixText, @Nullable PrefixBrackets brackets) {
+        if (prefixText == null)
+            prefixText = meteorPrefix.get();
+
+        if (brackets == null)
+            brackets = meteorPrefixBrackets.get();
+
+        METEOR_PREFIX_REGEX = Pattern.compile(METEOR_PREFIX_REGEX_PATTERN.formatted(brackets.getLeftEscaped(), prefixText, brackets.getRightEscaped()));
+    }
 
     public final Setting<SettingColor> meteorPrefixColor = sgChat.add(new ColorSetting.Builder()
         .name("chat-prefix-color")
@@ -149,14 +171,11 @@ public class Config extends System<Config> {
         .build()
     );
 
-    private void resetPrefix() {
-        meteorPrefix.reset();
-    }
-
     public final Setting<PrefixBrackets> meteorPrefixBrackets = sgChat.add(new EnumSetting.Builder<PrefixBrackets>()
         .name("chat-prefix-brackets")
         .description("The brackets to be placed before and after the Meteor chat feedback prefix.")
         .defaultValue(PrefixBrackets.Square)
+        .onChanged(b -> updateRegex(null, b))
         .build()
     );
 
