@@ -49,8 +49,8 @@ That reflects project direction, not the quality of the work.
 ## Building
 
 ```
-git clone https://github.com/MeteorDevelopment/meteor-client
-cd meteor-client
+git clone https://github.com/GreemDev/meteor
+cd meteor
 ./gradlew build
 ```
 

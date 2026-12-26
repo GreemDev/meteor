@@ -38,8 +38,8 @@ function sendDiscordWebhook() {
                     {
                         title: "Meteor Client " + mcVersion + " build #" + buildNumber,
                         description: description,
-                        url: "https://mvn.greemdev.net/#/snapshots",
-                            color: success ? 2672680 : 13117480
+                        url: success ? "https://meteor.greemdev.net/api/download" : null,
+                        color: success ? 2672680 : 13117480
                     }
                 ]
             };
