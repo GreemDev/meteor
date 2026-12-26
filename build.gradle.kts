@@ -1,9 +1,12 @@
 import net.ltgt.gradle.errorprone.errorprone
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     alias(libs.plugins.fabric.loom)
     id("maven-publish")
     alias(libs.plugins.errorprone)
+    val kotlinVersion = libs.versions.fabric.language.kotlin.get().split("+kotlin.").last()
+    id("org.jetbrains.kotlin.jvm") version kotlinVersion
 }
 
 val archivesBaseName = providers.gradleProperty("archives_base_name").get()
@@ -74,6 +77,7 @@ dependencies {
     // Fabric
     minecraft(libs.minecraft)
     implementation(libs.fabric.loader)
+    implementation(libs.fabric.language.kotlin)
 
     val fapiVersion = libs.versions.fabric.api.get()
     modInclude(fabricApi.module("fabric-api-base", fapiVersion))
@@ -179,7 +183,8 @@ tasks {
             "commit" to commit,
             "jdk_version" to libs.versions.jdk.get(),
             "minecraft_version" to toMinecraftCompat(libs.versions.minecraft.get()),
-            "loader_version" to libs.versions.fabric.loader.get()
+            "loader_version" to libs.versions.fabric.loader.get(),
+            "fabric_language_kotlin_version" to libs.versions.fabric.language.kotlin.get()
         )
 
         inputs.properties(propertyMap)
@@ -193,6 +198,13 @@ tasks {
         sourceCompatibility = JavaVersion.VERSION_1_8.toString()
         targetCompatibility = JavaVersion.VERSION_1_8.toString()
         options.compilerArgs.add("-Xlint:-options")
+    }
+
+    // Enable Kotlin companion blocks & extensions to reduce the amount of Meteor code changes
+    named<KotlinCompile>("compileKotlin") {
+        compilerOptions {
+            freeCompilerArgs.add("-Xcompanion-blocks-and-extensions")
+        }
     }
 
     jar {

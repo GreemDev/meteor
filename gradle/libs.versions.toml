@@ -5,6 +5,9 @@ minecraft = "26.4.1"
 fabric-loader = "0.20.1"
 fabric-api = "0.170.0+26.4.1"
 
+# Fabric Language Kotlin (https://github.com/FabricMC/fabric-language-kotlin)
+fabric-language-kotlin = "1.14.4+kotlin.2.5.0"
+
 # Plugins
 # Loom (https://github.com/FabricMC/fabric-loom)
 loom = "1.20-SNAPSHOT"
@@ -47,6 +50,8 @@ nullaway = "0.14.4"
 # Fabric base
 minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
 fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
+
+fabric-language-kotlin = { module = "net.fabricmc:fabric-language-kotlin", version.ref = "fabric-language-kotlin" }
 
 # Mods
 sodium = { module = "maven.modrinth:sodium", version.ref = "sodium" }
