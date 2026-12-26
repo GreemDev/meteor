@@ -258,16 +258,20 @@ publishing {
     }
 
     repositories {
-        maven("https://mvn.greemdev.net/snapshots") {
-            name = "greemdev-maven-snapshots"
+        if (System.getenv("CI")?.toBoolean() != true) {
+            mavenLocal()
+        } else {
+            maven("https://mvn.greemdev.net/snapshots") {
+                name = "greemdev-maven-snapshots"
 
-            credentials {
-                username = System.getenv("MAVEN_AUTH_ALIAS")
-                password = System.getenv("MAVEN_AUTH_TOKEN")
-            }
+                credentials {
+                    username = System.getenv("MAVEN_AUTH_ALIAS")
+                    password = System.getenv("MAVEN_AUTH_TOKEN")
+                }
 
-            authentication {
-                create<BasicAuthentication>("basic")
+                authentication {
+                    create<BasicAuthentication>("basic")
+                }
             }
         }
     }
