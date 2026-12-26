@@ -54,13 +54,13 @@ function sendDiscordWebhook() {
         });
 }
 
-/*if (success) {
-    fetch("https://meteorclient.com/api/recheckMaven", {
+if (success) {
+    fetch("https://meteor.greemdev.net/api/recheckMaven", {
         method: "POST",
         headers: {
             "Authorization": process.env.SERVER_TOKEN
         }
     });
-}*/
+}
 
 sendDiscordWebhook()

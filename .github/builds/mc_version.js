@@ -21,5 +21,5 @@ export async function getMcVersion() {
     const match = content.match(/^\s*minecraft\s*=\s*["']([^"']+)["']\s*$/m)
     if (match) return match[1].trim()
 
-    throw new Error(`Failed to find minecraft version in ${filePath}`)
+    throw new Error(`Failed to find Minecraft version in ${filePath}`)
 }
