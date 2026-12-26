@@ -7,11 +7,12 @@ package net.greemdev.meteor
 
 import meteordevelopment.meteorclient.systems.hud.HudGroup
 import meteordevelopment.meteorclient.systems.modules.Category
+import meteordevelopment.meteorclient.utils.render.DisplayItemUtils
 import net.minecraft.world.item.Items
 
 
 private val category = Category(Greteor::class.simpleName) {
-    Items.CONCRETE_POWDER.lime.defaultInstance
+    DisplayItemUtils.toStack(Items.CONCRETE_POWDER.lime)
 }
 private val hudGroup = HudGroup(Greteor::class.simpleName)
 
