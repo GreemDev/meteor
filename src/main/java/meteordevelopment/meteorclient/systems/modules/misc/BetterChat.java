@@ -35,12 +35,15 @@ import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.UnknownNullability;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -398,7 +401,35 @@ public class BetterChat extends Module {
 
     // Player Heads
 
-    private record CustomHeadEntry(String prefix, Identifier texture) {
+    public static class CustomHeadEntry {
+        private String prefix;
+        @Nullable private Identifier texture;
+
+        CustomHeadEntry(String prefix, @Nullable Identifier texture) {
+            this.prefix = prefix;
+            this.texture = texture;
+        }
+
+        public String prefix() {
+            return this.prefix;
+        }
+
+        @NotNull
+        public Identifier texture() {
+            return Objects.requireNonNull(texture);
+        }
+
+        public boolean hasTexture() {
+            return texture != null;
+        }
+
+        public void setPrefix(String newPrefix) {
+            this.prefix = newPrefix;
+        }
+
+        public void setTexture(@Nullable Identifier newTexture) {
+            this.texture = newTexture;
+        }
     }
 
     private static final List<CustomHeadEntry> CUSTOM_HEAD_ENTRIES = new ArrayList<>();
@@ -411,12 +442,16 @@ public class BetterChat extends Module {
     /**
      * Registers a custom player head to render based on a message prefix
      */
-    public static void registerCustomHead(String prefix, Identifier texture) {
-        CUSTOM_HEAD_ENTRIES.add(new CustomHeadEntry(prefix, texture));
+    public static CustomHeadEntry registerCustomHead(String prefix, Identifier texture) {
+        CustomHeadEntry entry = new CustomHeadEntry(prefix, texture);
+        CUSTOM_HEAD_ENTRIES.add(entry);
+        return entry;
     }
 
+    public static final CustomHeadEntry METEOR_PREFIX;
+
     static {
-        registerCustomHead("[Meteor]", MeteorClient.identifier("textures/icons/chat/meteor.png"));
+        METEOR_PREFIX = registerCustomHead("[Meteor]", MeteorClient.identifier("textures/icons/chat/meteor.png"));
         registerCustomHead("[Baritone]", MeteorClient.identifier("textures/icons/chat/baritone.png"));
     }
 
@@ -455,7 +490,7 @@ public class BetterChat extends Module {
 
         for (CustomHeadEntry entry : CUSTOM_HEAD_ENTRIES) {
             // Check prefix
-            if (text.startsWith(entry.prefix(), startOffset)) {
+            if (text.startsWith(entry.prefix(), startOffset) && entry.hasTexture()) {
                 graphics.blit(GuiPipeline.TEXTURED, entry.texture(), 0, y, 0, 0, 8, 8, 64, 64, 64, 64, color);
                 return;
             }

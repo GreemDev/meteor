@@ -9,6 +9,7 @@ package net.greemdev.meteor.util
 import meteordevelopment.meteorclient.MeteorClient
 import net.fabricmc.loader.api.FabricLoader
 import net.minecraft.client.Minecraft
+import net.minecraft.resources.Identifier
 
 @get:JvmName("minecraft")
 val minecraft: Minecraft by invoking(Minecraft::getInstance)
@@ -16,3 +17,6 @@ val minecraft: Minecraft by invoking(Minecraft::getInstance)
 val meteor: MeteorClient = MeteorClient.INSTANCE
 @get:JvmName("modLoader")
 val modLoader: FabricLoader by invoking(FabricLoader::getInstance)
+
+@Suppress("FunctionName")
+fun MeteorIdentifier(path: String): Identifier = MeteorClient.identifier(path)

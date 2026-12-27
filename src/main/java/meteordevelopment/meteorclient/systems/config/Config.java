@@ -12,8 +12,10 @@ import meteordevelopment.meteorclient.settings.*;
 import meteordevelopment.meteorclient.systems.System;
 import meteordevelopment.meteorclient.systems.Systems;
 import meteordevelopment.meteorclient.systems.modules.Module;
+import meteordevelopment.meteorclient.systems.modules.misc.BetterChat;
 import meteordevelopment.meteorclient.utils.player.Rotations.Correction;
 import meteordevelopment.meteorclient.utils.render.color.SettingColor;
+import net.greemdev.meteor.types.ChatLogo;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
@@ -169,6 +171,16 @@ public class Config extends System<Config> {
         .name("chat-feedback")
         .description("Sends chat feedback when meteor performs certain actions.")
         .defaultValue(true)
+        .build()
+    );
+
+    @SuppressWarnings("unused")
+    public final Setting<ChatLogo> chatLogo = sgChat.add(new EnumSetting.Builder<ChatLogo>()
+        .name("chat-feedback-icon")
+        .description("The icon to appear before Meteor-related chat feedback.")
+        .defaultValue(ChatLogo.Meteor)
+        .visible(chatFeedback::get)
+        .onChanged(cl -> BetterChat.METEOR_PREFIX.setTexture(cl.resource))
         .build()
     );
 
