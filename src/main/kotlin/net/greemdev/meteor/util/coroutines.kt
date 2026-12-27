@@ -42,6 +42,11 @@ infix fun <T, R> Deferred<T>.thenAsync(block: suspend T.() -> R): Deferred<R> =
     scope.async { block(await()) }
 suspend infix fun <T, R> Deferred<T>.thenMap(block: SuspendingMapper<T, R>): R = block(await())
 
+/**
+ * Intended usage is to call [AsyncJobBuilder.executing] as the last line of the lambda so that it's the result of the lambda.
+ */
+fun<J : Job> CoroutineScope.launchJob(builder: AsyncJobBuilder.() -> J) = object : AsyncJobBuilder(this) {}.run(builder)
+
 inline fun CoroutineScope.jobBuilder(crossinline block: Initializer<AsyncJobBuilder>) = object : AsyncJobBuilder(this) {}.apply(block)
 
 inline fun<J : Job> CoroutineScope.wrapJob(job: J, crossinline block: Initializer<AsyncJobBuilder>) = jobBuilder(block) executing job
@@ -119,11 +124,6 @@ val scope by lazy {
 }
 
 inline fun<T> coroutines(block: CoroutineScope.() -> T): T = scope.block()
-
-/**
- * Intended usage is to call [AsyncJobBuilder.executing] as the last line of the lambda so that it's the result of the lambda.
- */
-fun<J : Job> launchJob(builder: AsyncJobBuilder.() -> J) = scope.jobBuilder {}.builder()
 
 fun Runnable.runInCoroutine(scope: CoroutineScope) =
     scope.launch { run() }

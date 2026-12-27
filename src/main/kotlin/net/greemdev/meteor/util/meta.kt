@@ -43,7 +43,7 @@ fun runOrIgnore(runnable: Runnable) = tryOrIgnore(runnable.kotlin)
 inline fun <T> `java-getRandomElement`(coll: Collection<T>): T = coll.random()
 
 inline fun <T : Any> Collection<T>.findFirst() = optionalOf(firstOrNull())
-inline fun <T : Any> Collection<T>.findLast() = optionalOf(firstOrNull())
+inline fun <T : Any> Collection<T>.findLast() = optionalOf(lastOrNull())
 inline fun <T : Any> Collection<T>.find(predicate: Predicate<T>) = optionalOf(firstOrNull(predicate))
 
 fun getLogger(value: Any): Logger = when (value) {
