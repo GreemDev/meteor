@@ -8,6 +8,7 @@ package net.greemdev.meteor
 import meteordevelopment.meteorclient.systems.hud.HudGroup
 import meteordevelopment.meteorclient.systems.modules.Category
 import meteordevelopment.meteorclient.utils.render.DisplayItemUtils
+import net.greemdev.meteor.util.log4j
 import net.minecraft.world.item.Items
 
 
