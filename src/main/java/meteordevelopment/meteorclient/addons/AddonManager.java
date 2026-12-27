@@ -31,7 +31,7 @@ public class AddonManager {
 
                 @Override
                 public GithubRepo getRepo() {
-                    return new GithubRepo("GreemDev", "meteor");
+                    return new GithubRepo("GreemDev", "meteor", "greteor-26.4", null);
                 }
 
                 @Override
