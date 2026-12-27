@@ -36,7 +36,7 @@ function sendDiscordWebhook() {
                 avatar_url: "https://raw.githubusercontent.com/GreemDev/meteor/refs/heads/greteor-26.4/src/main/resources/assets/meteor-client/textures/greteor.png",
                 embeds: [
                     {
-                        title: "Meteor Client " + mcVersion + " build #" + buildNumber,
+                        title: "Greteor Client for " + mcVersion + ", build #" + buildNumber,
                         description: description,
                         url: success ? "https://meteor.greemdev.net/api/download" : null,
                         color: success ? 2672680 : 13117480
