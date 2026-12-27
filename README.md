@@ -1,6 +1,6 @@
 
 <p align="center">
-<img src="https://meteorclient.com/icon.png" alt="meteor-client-logo" width="15%"/>
+<img src="https://raw.githubusercontent.com/GreemDev/meteor/refs/heads/greteor-26.4/src/main/resources/assets/meteor-client/textures/greteor.png" alt="meteor-client-logo" width="15%"/>
 </p>
 
 <h1 align="center">GreemDev Meteor</h1>

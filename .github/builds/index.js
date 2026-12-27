@@ -33,7 +33,7 @@ function sendDiscordWebhook() {
 
             const webhook = {
                 username: "Builds",
-                avatar_url: "https://meteorclient.com/icon.png",
+                avatar_url: "https://raw.githubusercontent.com/GreemDev/meteor/refs/heads/greteor-26.4/src/main/resources/assets/meteor-client/textures/greteor.png",
                 embeds: [
                     {
                         title: "Meteor Client " + mcVersion + " build #" + buildNumber,
@@ -55,7 +55,7 @@ function sendDiscordWebhook() {
 }
 
 if (success) {
-    fetch("https://meteor.greemdev.net/api/recheckMaven", {
+    await fetch("https://meteor.greemdev.net/api/recheckMaven", {
         method: "POST",
         headers: {
             "Authorization": process.env.SERVER_TOKEN
