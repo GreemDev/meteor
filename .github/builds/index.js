@@ -15,7 +15,7 @@ const mcVersion = await getMcVersion();
 function sendDiscordWebhook() {
     fetch(compareUrl)
         .then(res => res.json())
-        .then(res => {
+        .then(async res => {
             let description = "";
 
             description += "**Branch:** " + branch;
@@ -25,8 +25,12 @@ function sendDiscordWebhook() {
             let hasChanges = false;
             for (let i in res.commits) {
                 let commit = res.commits[i];
+                let commitTitle = commit.commit.message;
+                if (commitTitle.includes("\n")) {
+                    commitTitle = commit.commit.message.split("\n", 1)[0]
+                }
 
-                changes += "\n- [`" + commit.sha.substring(0, 7) + "`](https://github.com/GreemDev/meteor/commit/" + commit.sha + ") *" + commit.commit.message + "*";
+                changes += "\n- [`" + commit.sha.substring(0, 7) + "`](" + commit.html_url + ") *" + commitTitle + "*";
                 hasChanges = true;
             }
             if (hasChanges) description += changes;
@@ -44,7 +48,7 @@ function sendDiscordWebhook() {
                 ]
             };
 
-            fetch(process.env.DISCORD_WEBHOOK, {
+            await fetch(process.env.DISCORD_WEBHOOK, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
