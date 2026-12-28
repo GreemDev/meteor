@@ -5,8 +5,12 @@
 
 package net.greemdev.meteor
 
+import meteordevelopment.meteorclient.MeteorClient
+import meteordevelopment.meteorclient.addons.GithubRepo
+import meteordevelopment.meteorclient.addons.MeteorAddon
 import meteordevelopment.meteorclient.systems.hud.HudGroup
 import meteordevelopment.meteorclient.systems.modules.Category
+import meteordevelopment.meteorclient.systems.modules.Modules
 import meteordevelopment.meteorclient.utils.render.DisplayItemUtils
 import net.greemdev.meteor.util.log4j
 import net.minecraft.world.item.Items
@@ -17,10 +21,35 @@ private val category = Category(Greteor::class.simpleName) {
 }
 private val hudGroup = HudGroup(Greteor::class.simpleName)
 
-object Greteor {
+object Greteor : MeteorAddon() {
+
+    init {
+        super.name = Greteor::class.java.simpleName
+        super.authors = arrayOf("GreemDev")
+        if (!super.color.parse("38,193,54")) {
+            error("Color broke somehow")
+        }
+    }
+
+    override fun getCommit(): String? {
+        return MeteorClient.MOD_META
+            .getCustomValue(MeteorClient.MOD_ID + ":commit")
+            .asString.ifEmpty { null }
+    }
+
+    override fun getRepo() = GithubRepo("GreemDev", "meteor", "greteor-26.4", null)
+
+    override fun getPackage(): String = Greteor::class.java.packageName
+
+    override fun onInitialize() = Unit
+
+    override fun onRegisterCategories() {
+        Modules.registerCategory(category)
+    }
+
     @JvmStatic
     @get:JvmName("logger")
-    val logger by log4j("Greteor")
+    val logger by log4j(Greteor::class)
 
     fun category() = category
     fun hudGroup() = hudGroup

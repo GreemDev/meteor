@@ -30,14 +30,13 @@ public class AddonManager {
                 }
 
                 @Override
-                public GithubRepo getRepo() {
-                    return new GithubRepo("GreemDev", "meteor", "greteor-26.4", null);
+                public String getWebsite() {
+                    return "https://meteorclient.com";
                 }
 
                 @Override
-                public String getCommit() {
-                    String commit = MeteorClient.MOD_META.getCustomValue(MeteorClient.MOD_ID + ":commit").getAsString();
-                    return commit.isEmpty() ? null : commit;
+                public GithubRepo getRepo() {
+                    return new GithubRepo("MeteorDevelopment", "meteor-client");
                 }
             };
 
@@ -56,6 +55,8 @@ public class AddonManager {
 
             ADDONS.add(MeteorClient.ADDON);
         }
+
+        ADDONS.add(net.greemdev.meteor.Greteor.INSTANCE);
 
         // Addons
         for (EntrypointContainer<MeteorAddon> entrypoint : FabricLoader.getInstance().getEntrypointContainers("meteor", MeteorAddon.class)) {
