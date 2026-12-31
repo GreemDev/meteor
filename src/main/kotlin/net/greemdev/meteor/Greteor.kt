@@ -13,6 +13,7 @@ import meteordevelopment.meteorclient.systems.modules.Category
 import meteordevelopment.meteorclient.systems.modules.Modules
 import meteordevelopment.meteorclient.utils.render.DisplayItemUtils
 import net.greemdev.meteor.util.log4j
+import net.greemdev.meteor.util.meteor.starscript.initGStarscript
 import net.minecraft.world.item.Items
 
 
@@ -41,7 +42,9 @@ object Greteor : MeteorAddon() {
 
     override fun getPackage(): String = Greteor::class.java.packageName
 
-    override fun onInitialize() = Unit
+    override fun onInitialize() {
+        initGStarscript()
+    }
 
     override fun onRegisterCategories() {
         Modules.registerCategory(category)
