@@ -8,6 +8,7 @@ package net.greemdev.meteor
 import meteordevelopment.meteorclient.MeteorClient
 import meteordevelopment.meteorclient.addons.GithubRepo
 import meteordevelopment.meteorclient.addons.MeteorAddon
+import meteordevelopment.meteorclient.commands.Commands
 import meteordevelopment.meteorclient.systems.hud.HudGroup
 import meteordevelopment.meteorclient.systems.modules.Category
 import meteordevelopment.meteorclient.systems.modules.Modules
@@ -43,6 +44,8 @@ object Greteor : MeteorAddon() {
     override fun getPackage(): String = Greteor::class.java.packageName
 
     override fun onInitialize() {
+        GModule.findAll().forEach(Modules.get()::add)
+        GCommand.findAll().forEach(Commands::add)
         initGStarscript()
     }
 

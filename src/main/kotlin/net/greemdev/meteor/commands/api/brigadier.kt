@@ -86,7 +86,7 @@ data class MeteorBrigadierBuilder<T : BArgBuilder<SuggestionContext, T>>(val bui
      * Provide a Brigadier executes block via a lambda that can throw an error, returning [Command.SINGLE_SUCCESS] on success, and 0 on an exception.
      *
      * [errorLogger] allows you to pipe the thrown exception (if there is one) into a logger or other way of informing the user about what happened instead of silentfail.
-     * [GCommand.catching] is provided for this purpose to show the error to the player & log it. (`triesRunning(::catching) {}`)
+     * [net.greemdev.meteor.GCommand.catching] is provided for this purpose to show the error to the player & log it. (`triesRunning(YourCommandType::catching) {}`)
      */
     fun triesRunning(errorLogger: Initializer<Throwable> = { }, command: (ctx: MeteorCommandContext) -> Unit) =
         runs { it.runCatching(command).onFailure(errorLogger).isSuccess.asInt() }
