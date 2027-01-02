@@ -56,6 +56,7 @@ public class MeteorTextHud {
         MODULE_ENABLED_WITH_INFO = addPreset("Module enabled with info", "Kill Aura: {meteor.is_module_active(\"kill-aura\") ? #2 \"ON\" : #3 \"OFF\"} #1{meteor.get_module_info(\"kill-aura\")}", 0);
         WATERMARK = addPreset("Watermark", "{meteor.name} #1{meteor.version}");
         BARITONE = addPreset("Baritone", "Baritone: #1{baritone.process_name}");
+        net.greemdev.meteor.hud.element.GreteorTextHud.init();
     }
 
     private static TextHud create() {
@@ -66,6 +67,17 @@ public class MeteorTextHud {
         return INFO.addPreset(title, textHud -> {
             if (text != null) textHud.text.set(text);
             if (updateDelay != -1) textHud.updateDelay.set(updateDelay);
+        });
+    }
+
+    public static HudElementInfo<TextHud>.Preset addPreset(String title, String text, int updateDelay, TextHud.Shown shown, String condition) {
+        return INFO.addPreset(title, textHud -> {
+            if (text != null) textHud.text.set(text);
+            if (updateDelay != -1) textHud.updateDelay.set(updateDelay);
+            if (shown != TextHud.Shown.Always && condition != null) {
+                textHud.shown.set(shown);
+                textHud.condition.set(condition);
+            }
         });
     }
 

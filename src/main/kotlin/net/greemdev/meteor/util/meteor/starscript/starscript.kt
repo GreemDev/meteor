@@ -5,17 +5,49 @@
 
 package net.greemdev.meteor.util.meteor.starscript
 
+import meteordevelopment.meteorclient.MeteorClient.mc
 import meteordevelopment.meteorclient.utils.misc.MeteorStarscript
-import org.meteordev.starscript.Starscript
 import net.greemdev.meteor.util.*
+import net.greemdev.meteor.util.meteor.invoke
 import net.greemdev.meteor.util.meteor.starscript.api.*
 import net.minecraft.util.Mth
+import net.minecraft.world.item.ItemStack
+import org.meteordev.starscript.Starscript
 import kotlin.math.*
+
 
 internal fun initGStarscript() {
     with(MeteorStarscript.ss) {
         clientMods()
         utilities()
+        additionalPlayerHelpers()
+    }
+}
+
+private fun Starscript.additionalPlayerHelpers() {
+    val g = this.globals["player"]().map
+    g.booleanFunc("is_holding_item", Constraint.atMost(1)) {
+        if (mc.player == null)
+            return@booleanFunc null
+
+        return@booleanFunc when (argCount) {
+            1 -> {
+                val itemName = nextString()
+
+                val mainhandStack: ItemStack = mc.player!!.mainHandItem
+                if (!mainhandStack.isEmpty && mainhandStack.itemName.string.equals(itemName, ignoreCase = true))
+                    return@booleanFunc true
+
+                val offhandStack: ItemStack = mc.player!!.offhandItem
+                if (!offhandStack.isEmpty && offhandStack.itemName.string.equals(itemName, ignoreCase = true))
+                    return@booleanFunc true
+
+                false
+            }
+            else -> {
+                !mc.player!!.mainHandItem.isEmpty && !mc.player!!.offhandItem.isEmpty
+            }
+        }
     }
 }
 
