@@ -9,11 +9,13 @@ import meteordevelopment.meteorclient.MeteorClient
 import meteordevelopment.meteorclient.addons.GithubRepo
 import meteordevelopment.meteorclient.addons.MeteorAddon
 import meteordevelopment.meteorclient.commands.Commands
+import meteordevelopment.meteorclient.systems.hud.Hud
+import meteordevelopment.meteorclient.systems.hud.HudElementInfo
 import meteordevelopment.meteorclient.systems.hud.HudGroup
 import meteordevelopment.meteorclient.systems.modules.Category
 import meteordevelopment.meteorclient.systems.modules.Modules
 import meteordevelopment.meteorclient.utils.render.DisplayItemUtils
-import net.greemdev.meteor.util.log4j
+import net.greemdev.meteor.util.*
 import net.greemdev.meteor.util.meteor.starscript.initGStarscript
 import net.minecraft.world.item.Items
 
@@ -44,9 +46,10 @@ object Greteor : MeteorAddon() {
     override fun getPackage(): String = Greteor::class.java.packageName
 
     override fun onInitialize() {
+        initGStarscript()
         GModule.findAll().forEach(Modules.get()::add)
         GCommand.findAll().forEach(Commands::add)
-        initGStarscript()
+        HudElementInfo.findGreteorHudElements().forEach(Hud.get()::register)
     }
 
     override fun onRegisterCategories() {

@@ -5,6 +5,8 @@
 
 package net.greemdev.meteor.util
 
+import meteordevelopment.meteorclient.systems.hud.HudElementInfo
+
 // Functions in this file take advantage of Kotlin's new companion block extensions
 // to add methods that are called statically on Meteor's types,
 // without incurring the penalty of making source changes to those files (merge conflicts).
@@ -30,3 +32,5 @@ companion fun MeteorColor.fromString(text: String): MeteorColor {
 
     return color
 }
+
+companion fun HudElementInfo.findGreteorHudElements() = findInstancesOfSubtypesOf<HudElementInfo<*>>("net.greemdev.meteor.hud")
