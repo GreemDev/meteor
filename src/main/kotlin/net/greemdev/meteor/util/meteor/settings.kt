@@ -8,12 +8,12 @@
 package net.greemdev.meteor.util.meteor
 
 import it.unimi.dsi.fastutil.objects.Reference2IntMap
-import meteordevelopment.meteorclient.gui.screens.settings.ScreenHandlerSettingScreen
 import meteordevelopment.meteorclient.renderer.text.FontFace
 import meteordevelopment.meteorclient.settings.*
 import meteordevelopment.meteorclient.systems.modules.Module
 import meteordevelopment.meteorclient.utils.misc.IChangeable
 import meteordevelopment.meteorclient.utils.misc.ICopyable
+import meteordevelopment.meteorclient.utils.misc.IGetter
 import meteordevelopment.meteorclient.utils.misc.ISerializable
 import meteordevelopment.meteorclient.utils.misc.Keybind
 import meteordevelopment.meteorclient.utils.misc.MyPotion
@@ -37,7 +37,10 @@ import java.util.function.Supplier
 import kotlin.properties.ReadOnlyProperty
 import kotlin.reflect.KProperty
 
-operator fun <T> Supplier<T>.invoke(): T = get()
+@Suppress("NOTHING_TO_INLINE")
+inline operator fun <T> IGetter<T>.invoke(): T = get()
+@Suppress("NOTHING_TO_INLINE")
+inline operator fun <T> Supplier<T>.invoke(): T = get()
 infix fun Settings.group(name: String) = group(name, true)
 
 fun Settings.group(name: String? = null, expanded: Boolean = true): SettingGroup =
